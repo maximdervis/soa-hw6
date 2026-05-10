@@ -1,0 +1,96 @@
+{
+  "type": "record",
+  "name": "WarehouseEvent",
+  "namespace": "com.warehouse.events",
+  "doc": "Base warehouse event schema - Version 2 (with supplier_id)",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Unique event identifier (UUID)"
+    },
+    {
+      "name": "event_type",
+      "type": {
+        "type": "enum",
+        "name": "EventType",
+        "symbols": [
+          "PRODUCT_RECEIVED",
+          "PRODUCT_SHIPPED",
+          "PRODUCT_MOVED",
+          "PRODUCT_RESERVED",
+          "PRODUCT_RELEASED",
+          "INVENTORY_COUNTED",
+          "ORDER_CREATED",
+          "ORDER_COMPLETED"
+        ]
+      },
+      "doc": "Type of warehouse event"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "logicalType": "timestamp-millis",
+      "doc": "Event timestamp in milliseconds since epoch"
+    },
+    {
+      "name": "version",
+      "type": "long",
+      "doc": "Event version for ordering and conflict resolution"
+    },
+    {
+      "name": "product_id",
+      "type": "string",
+      "doc": "Product SKU identifier"
+    },
+    {
+      "name": "zone_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Source zone for the event"
+    },
+    {
+      "name": "target_zone_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Target zone (for PRODUCT_MOVED events)"
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "doc": "Quantity of product affected"
+    },
+    {
+      "name": "order_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Associated order ID (for order-related events)"
+    },
+    {
+      "name": "order_items",
+      "type": [
+        "null",
+        {
+          "type": "array",
+          "items": {
+            "type": "record",
+            "name": "OrderItem",
+            "fields": [
+              {"name": "product_id", "type": "string"},
+              {"name": "zone_id", "type": "string"},
+              {"name": "quantity", "type": "int"}
+            ]
+          }
+        }
+      ],
+      "default": null,
+      "doc": "Order items (for ORDER_CREATED events)"
+    },
+    {
+      "name": "supplier_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Supplier identifier (V2 addition - backward compatible)"
+    }
+  ]
+}

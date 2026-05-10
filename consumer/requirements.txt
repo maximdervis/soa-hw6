@@ -1,0 +1,6 @@
+confluent-kafka[avro]==2.3.0
+cassandra-driver==3.28.0
+avro-python3==1.10.2
+flask==3.0.0
+prometheus-client==0.19.0
+requests==2.31.0
